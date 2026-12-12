@@ -18,7 +18,7 @@ targets:
       path: OfferzySample/Info.plist
       properties:
         CFBundleDisplayName: Offerzy Sample
-        CFBundleShortVersionString: "0.1.1"
+        CFBundleShortVersionString: "0.1.2"
         CFBundleVersion: "1"
         UILaunchScreen: {}
         UIApplicationSceneManifest:

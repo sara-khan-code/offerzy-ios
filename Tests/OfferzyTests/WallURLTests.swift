@@ -27,8 +27,15 @@ final class WallURLTests: XCTestCase {
     }
 
     func testUserIds() {
-        for id in ["1", "user@example.com", String(repeating: "x", count: 100), "MY_USER_ID"] { XCTAssertTrue(WallURL.isUserId(id), id) }
-        for id in ["", String(repeating: "x", count: 101), "USER_ID", "{USER_ID}", "{user_id}"] { XCTAssertFalse(WallURL.isUserId(id), id) }
+        for id in ["1", "user@example.com", String(repeating: "x", count: 100), "MY_USER_ID", "user_id_42", "nullable", "Nil Armstrong"] {
+            XCTAssertTrue(WallURL.isUserId(id), id)
+        }
+        for id in [
+            "", String(repeating: "x", count: 101), "USER_ID", "{USER_ID}", "{user_id}", "[USER_ID]", "USERID", "{{USER_ID}}", "%USER_ID%",
+            "<user-id>", "$USER_ID", "null", "NULL", "undefined", "nil", "NaN", "[object Object]", "(null)", "<null>",
+        ] {
+            XCTAssertFalse(WallURL.isUserId(id), id)
+        }
     }
 
     func testKeys() {
