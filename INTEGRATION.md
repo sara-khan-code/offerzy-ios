@@ -11,13 +11,13 @@ server's postbacks stay exactly as they are.
 
 In Xcode: **File → Add Package Dependencies…**, enter
 `https://github.com/sara-khan-code/offerzy-ios`, and choose **Up to Next
-Minor Version** from `0.1.0`. Add the **Offerzy** library to your app target.
+Minor Version** from `0.1.1`. Add the **Offerzy** library to your app target.
 
 Or in a `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/sara-khan-code/offerzy-ios", .upToNextMinor(from: "0.1.0")),
+    .package(url: "https://github.com/sara-khan-code/offerzy-ios", .upToNextMinor(from: "0.1.1")),
 ],
 ```
 
