@@ -1,0 +1,40 @@
+{
+  "about": "Messages between the wall and the SDK (docs/sdk/build-spec.md, section 3), with what each side must make of them. The wall's tests and every SDK's run on this file: the Android SDK keeps a copy in offerwall/src/test/resources.",
+  "toWall": [
+    { "name": "context", "message": { "offerzy": 1, "type": "context", "data": { "theme": "dark", "locale": "en-US" } }, "heard": { "type": "context", "data": { "theme": "dark", "locale": "en-US" } } },
+    { "name": "visibility", "message": { "offerzy": 1, "type": "visibility", "data": { "visible": true } }, "heard": { "type": "visibility", "data": { "visible": true } } },
+    { "name": "back, without data", "message": { "offerzy": 1, "type": "back", "id": "b1" }, "heard": { "type": "back", "data": {} } },
+    { "name": "data that isn't an object", "message": { "offerzy": 1, "type": "theme", "data": [1] }, "heard": { "type": "theme", "data": {} } },
+    { "name": "a type it doesn't know", "message": { "offerzy": 1, "type": "dance", "data": {} }, "heard": null },
+    { "name": "another protocol", "message": { "offerzy": 2, "type": "theme", "data": { "scheme": "dark" } }, "heard": null },
+    { "name": "no type", "message": { "offerzy": 1, "data": {} }, "heard": null },
+    { "name": "a type that isn't text", "message": { "offerzy": 1, "type": 5, "data": {} }, "heard": null },
+    { "name": "text", "message": "context", "heard": null },
+    { "name": "nothing", "message": null, "heard": null }
+  ],
+  "toApp": [
+    { "name": "ready", "message": "{\"offerzy\":1,\"type\":\"ready\",\"data\":{\"wall\":\"offerzy@abc1234\",\"protocol\":1,\"features\":[\"open\"]}}", "heard": { "type": "ready" } },
+    { "name": "open", "message": "{\"offerzy\":1,\"type\":\"open\",\"id\":\"r1\",\"data\":{\"url\":\"https://track.offerzy.io/click?offer_id=ofzy_offer_0123456789abcdef\",\"kind\":\"offer\"}}", "heard": { "type": "open", "id": "r1", "url": "https://track.offerzy.io/click?offer_id=ofzy_offer_0123456789abcdef" } },
+    { "name": "open, without an id to answer", "message": "{\"offerzy\":1,\"type\":\"open\",\"data\":{\"url\":\"https://track.offerzy.io/click\"}}", "heard": { "type": "open", "url": "https://track.offerzy.io/click" } },
+    { "name": "open, without a link", "message": "{\"offerzy\":1,\"type\":\"open\",\"id\":\"r2\",\"data\":{}}", "heard": { "type": "open", "id": "r2", "url": "" } },
+    { "name": "close", "message": "{\"offerzy\":1,\"type\":\"close\",\"data\":{}}", "heard": { "type": "close" } },
+    { "name": "reward", "message": "{\"offerzy\":1,\"type\":\"reward\",\"data\":{\"amount\":12.5,\"currency\":\"Coins\",\"offerName\":\"Royal Match\",\"offerId\":\"ofzy_offer_0123456789abcdef\",\"at\":1796900000000}}", "heard": { "type": "reward", "amount": 12.5, "currency": "Coins", "offerName": "Royal Match" } },
+    { "name": "reward, without the offer's name", "message": "{\"offerzy\":1,\"type\":\"reward\",\"data\":{\"amount\":3,\"currency\":\"Coin\"}}", "heard": { "type": "reward", "amount": 3, "currency": "Coin", "offerName": null } },
+    { "name": "reward, without an amount", "message": "{\"offerzy\":1,\"type\":\"reward\",\"data\":{\"currency\":\"Coins\"}}", "heard": null },
+    { "name": "reward, of nothing", "message": "{\"offerzy\":1,\"type\":\"reward\",\"data\":{\"amount\":0,\"currency\":\"Coins\"}}", "heard": null },
+    { "name": "reward, without a currency", "message": "{\"offerzy\":1,\"type\":\"reward\",\"data\":{\"amount\":5}}", "heard": null },
+    { "name": "chrome", "message": "{\"offerzy\":1,\"type\":\"chrome\",\"data\":{\"background\":\"#10203a\",\"bottom\":\"#f3f4f7\",\"lightIcons\":true}}", "heard": { "type": "chrome", "background": "#10203a", "bottom": "#f3f4f7", "lightIcons": true } },
+    { "name": "chrome, without the bottom", "message": "{\"offerzy\":1,\"type\":\"chrome\",\"data\":{\"background\":\"#FF6B1A\",\"lightIcons\":false}}", "heard": { "type": "chrome", "background": "#FF6B1A", "bottom": "#FF6B1A", "lightIcons": false } },
+    { "name": "chrome, not a colour", "message": "{\"offerzy\":1,\"type\":\"chrome\",\"data\":{\"background\":\"red\",\"lightIcons\":false}}", "heard": null },
+    { "name": "error", "message": "{\"offerzy\":1,\"type\":\"error\",\"data\":{\"code\":\"INIT_FAILED\",\"reason\":\"PLACEMENT_NOT_FOUND\",\"message\":\"This offerwall isn't available.\"}}", "heard": { "type": "error", "reason": "PLACEMENT_NOT_FOUND", "message": "This offerwall isn't available." } },
+    { "name": "an answer", "message": "{\"offerzy\":1,\"type\":\"reply\",\"id\":\"b1\",\"data\":{\"handled\":true}}", "heard": { "type": "reply", "id": "b1", "handled": true } },
+    { "name": "an answer to nothing", "message": "{\"offerzy\":1,\"type\":\"reply\",\"data\":{\"handled\":true}}", "heard": null },
+    { "name": "fields it doesn't know", "message": "{\"offerzy\":1,\"type\":\"close\",\"new\":true,\"data\":{\"why\":\"tired\"}}", "heard": { "type": "close" } },
+    { "name": "a type it doesn't know", "message": "{\"offerzy\":1,\"type\":\"dance\",\"data\":{}}", "heard": null },
+    { "name": "another protocol", "message": "{\"offerzy\":2,\"type\":\"close\",\"data\":{}}", "heard": null },
+    { "name": "no data", "message": "{\"offerzy\":1,\"type\":\"close\"}", "heard": { "type": "close" } },
+    { "name": "not JSON", "message": "close", "heard": null },
+    { "name": "JSON that isn't an object", "message": "[1]", "heard": null },
+    { "name": "nothing", "message": "", "heard": null }
+  ]
+}

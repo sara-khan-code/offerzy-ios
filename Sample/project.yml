@@ -1,0 +1,54 @@
+# The sample app: `xcodegen` in this folder makes OfferzySample.xcodeproj.
+name: OfferzySample
+options:
+  bundleIdPrefix: io.offerzy
+  deploymentTarget:
+    iOS: "15.0"
+packages:
+  Offerzy:
+    path: ..
+targets:
+  OfferzySample:
+    type: application
+    platform: iOS
+    sources: [OfferzySample]
+    dependencies:
+      - package: Offerzy
+    info:
+      path: OfferzySample/Info.plist
+      properties:
+        CFBundleDisplayName: Offerzy Sample
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        # Only for trying the SDK against a wall on this Mac (http://127.0.0.1:5176): publishers' apps need nothing.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.offerzy.sample
+        SWIFT_VERSION: "5.0"
+        CLANG_ENABLE_MODULES: YES
+  OfferzySampleUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [OfferzySampleUITests]
+    dependencies:
+      - target: OfferzySample
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.offerzy.sample.uitests
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+schemes:
+  OfferzySample:
+    build:
+      targets:
+        OfferzySample: all
+        OfferzySampleUITests: [test]
+    test:
+      targets: [OfferzySampleUITests]
