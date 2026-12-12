@@ -10,15 +10,19 @@ server's postbacks stay exactly as they are.
 
 ## Add it
 
+Create an iOS Offerwall placement. Copy **Integrations → Public key**.
+Offers load once its status is **Live**. During review you can send a test
+from **Postback** using a test account.
+
 In Xcode: **File → Add Package Dependencies…**, enter
 `https://github.com/sara-khan-code/offerzy-ios`, and choose **Up to Next
-Minor Version** from `0.1.2`. Add the **Offerzy** library to your app target.
+Minor Version** from `0.1.3`. Add the **Offerzy** library to your app target.
 
 Or in a `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/sara-khan-code/offerzy-ios", .upToNextMinor(from: "0.1.2")),
+    .package(url: "https://github.com/sara-khan-code/offerzy-ios", .upToNextMinor(from: "0.1.3")),
 ],
 ```
 
@@ -27,7 +31,15 @@ dependencies: [
 ```swift
 import Offerzy
 
-// Once, at launch (in your App's init or application(_:didFinishLaunchingWithOptions:))
+final class WallEvents: NSObject, OfferzyDelegate {
+    func offerzyDidFail(_ error: OfferzyError) { print(error) }
+}
+
+// Keep this property on your app delegate.
+let wallEvents = WallEvents()
+
+// At launch, in application(_:didFinishLaunchingWithOptions:)
+Offerzy.delegate = wallEvents
 Offerzy.configure(placementKey: "your placement's public key")
 
 // After the user signs in: your own id for them, the {user_id} in your postbacks
@@ -67,7 +79,7 @@ the balance may not include it yet. It only comes while the wall is open.
 | Error | What it means |
 |---|---|
 | `NOT_CONFIGURED`, `USER_NOT_SET` | `configure` or `setUser` hasn't been called |
-| `INVALID_KEY` | no live placement has that key |
+| `INVALID_KEY` | check for Live status and copy Integrations → Public key |
 | `INVALID_USER_ID` | the id is empty, over 100 characters, or still `{USER_ID}` |
 | `OFFLINE`, `LOAD_FAILED` | the wall didn't load; the user sees a Try again button |
 | `NO_VIEW_CONTROLLER` | nothing on screen to show the wall from |
@@ -87,8 +99,8 @@ category `Offerzy`.
 
 [Offerzy configureWithPlacementKey:@"your placement's public key"];
 [Offerzy setUser:account.userId];
-[Offerzy show];
 Offerzy.delegate = self;   // <OfferzyDelegate>
+[Offerzy show];
 ```
 
 ## Not in this version

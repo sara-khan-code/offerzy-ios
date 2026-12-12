@@ -40,7 +40,11 @@ final class WallURLTests: XCTestCase {
 
     func testKeys() {
         for key in ["ofzy_live_0123456789abcdef0123456789abcdef", "an-older-key"] { XCTAssertTrue(WallURL.isKey(key), key) }
-        for key in ["", "two words", "https://offerwall.offerzy.io/ofzy_live_1", "k?user_id=2"] { XCTAssertFalse(WallURL.isKey(key), key) }
+        for key in [
+            "", "two words", "https://offerwall.offerzy.io/ofzy_live_1", "k?user_id=2",
+            "ofzy_sk_example", "OFZY_API_example", "ofzy_pb_example",
+            "YOUR_PUBLIC_KEY", "your_android_public_key", "YOUR_IOS_PUBLIC_KEY", "YOUR_PRIVATE_KEY",
+        ] { XCTAssertFalse(WallURL.isKey(key), key) }
     }
 
     func testErrorsBridgeToNSError() {
