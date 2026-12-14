@@ -1,4 +1,4 @@
-# Offerzy for iOS (test version 0.1)
+# Offerzy for iOS (test version 0.2)
 
 Opens your Offerzy offerwall inside your app. Your placement key and your
 server's postbacks stay exactly as they are.
@@ -10,23 +10,38 @@ server's postbacks stay exactly as they are.
 
 ## Add it
 
-Create an iOS Offerwall placement. Copy **Integrations → Public key**.
+Create an Offerwall placement: one works on iOS, Android and the web. Copy
+**Integrations → Public key**.
 Offers load once its status is **Live**. During review you can send a test
 from **Postback** using a test account.
 
 In Xcode: **File → Add Package Dependencies…**, enter
 `https://github.com/sara-khan-code/offerzy-ios`, and choose **Up to Next
-Minor Version** from `0.1.3`. Add the **Offerzy** library to your app target.
+Minor Version** from `0.2.0`. Add the **Offerzy** library to your app target.
 
 Or in a `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/sara-khan-code/offerzy-ios", .upToNextMinor(from: "0.1.3")),
+    .package(url: "https://github.com/sara-khan-code/offerzy-ios", .upToNextMinor(from: "0.2.0")),
 ],
 ```
 
 ## Use it
+
+One call, on the button that opens the wall:
+
+```swift
+import Offerzy
+
+// Your own id for the signed-in user: the {user_id} in your postbacks
+Offerzy.open(placementKey: "your placement's public key", userId: account.id)
+```
+
+It returns `false` when nothing opened; a delegate (below) hears why. In
+Objective-C: `[Offerzy openWithPlacementKey:@"…" userId:account.id]`.
+
+Or in steps, when the key and the user are known at different times:
 
 ```swift
 import Offerzy
