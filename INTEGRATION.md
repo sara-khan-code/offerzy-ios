@@ -17,13 +17,13 @@ from **Postback** using a test account.
 
 In Xcode: **File → Add Package Dependencies…**, enter
 `https://github.com/sara-khan-code/offerzy-ios`, and choose **Up to Next
-Minor Version** from `0.2.0`. Add the **Offerzy** library to your app target.
+Minor Version** from `0.2.1`. Add the **Offerzy** library to your app target.
 
 Or in a `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/sara-khan-code/offerzy-ios", .upToNextMinor(from: "0.2.0")),
+    .package(url: "https://github.com/sara-khan-code/offerzy-ios", .upToNextMinor(from: "0.2.1")),
 ],
 ```
 

@@ -60,6 +60,15 @@ struct ContentView: View {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 5) { Offerzy.setUser(nil) }
             }
             .accessibilityIdentifier("showThenSignOut")
+            // Shows the wall, then opens it for someone else 5 seconds later: the first one closes, then theirs opens.
+            Button("Show, switch user in 5 s") {
+                Offerzy.show()
+                DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+                    Offerzy.setUser("sample-user-2")
+                    Offerzy.show()
+                }
+            }
+            .accessibilityIdentifier("showThenSwitchUser")
             Text(events.lines.isEmpty ? "No events yet" : events.lines.joined(separator: ", "))
                 .font(.footnote.monospaced())
                 .multilineTextAlignment(.center)

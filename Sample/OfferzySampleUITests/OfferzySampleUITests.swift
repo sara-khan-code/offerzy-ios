@@ -108,6 +108,17 @@ final class OfferzySampleUITests: XCTestCase {
         waitForEvents(app, "opened, closed, error USER_NOT_SET")
     }
 
+    func testOpeningForAnotherUserClosesTheLastWallFirst() {
+        let app = launch()
+        app.buttons["showThenSwitchUser"].tap()
+        XCTAssertTrue(wallLoaded(app))
+        // The first one is gone by now, and the other user's is up.
+        Thread.sleep(forTimeInterval: 8)
+        XCTAssertTrue(wallLoaded(app), "the other user's wall")
+        app.webViews.buttons["Close the offerwall"].tap()
+        waitForEvents(app, "opened, closed, opened, closed")
+    }
+
     private func attach(_ app: XCUIApplication, _ name: String) {
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = name
